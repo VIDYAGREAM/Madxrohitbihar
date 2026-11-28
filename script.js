@@ -1,6 +1,6 @@
 // AroLinks Integration for Get Key
 function openAroLinks() {
-    const apiToken = "0aa19e644db340e405f3b7654cdc70f70d705966";
+    const apiToken = "2579af171e60c4002d899240836f7ae3c2361b95";
     const targetUrl = "https://newgetkey.madxrohitbihar-1ce.workers.dev/";
     const apiUrl = `https://arolinks.com/api?api=${apiToken}&url=${encodeURIComponent(targetUrl)}`;
 
