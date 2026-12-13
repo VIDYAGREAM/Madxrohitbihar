@@ -1,291 +1,138 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <title>MADXROHITBIHAR | Educational Portal</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Update Available - ModEduZone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0b0f19;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .update-card {
+            background: #111827;
+            border: 2px solid #ff9900;
+            box-shadow: 0 0 25px rgba(255, 153, 0, 0.4);
+            border-radius: 16px;
+            max-width: 420px;
+            width: 100%;
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .badge {
+            background: rgba(255, 153, 0, 0.15);
+            color: #ff9900;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 153, 0, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: #ffaa00;
+        }
+
+        p {
+            font-size: 14px;
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .features-list {
+            text-align: left;
+            background: #1f2937;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 4px solid #ff9900;
+        }
+
+        .features-list li {
+            font-size: 13px;
+            color: #e2e8f0;
+            margin-bottom: 8px;
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .features-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .features-list li::before {
+            content: "⚡";
+            margin-right: 8px;
+            color: #ffaa00;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, #ff9900, #ff5500);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 15px;
+            padding: 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(255, 153, 0, 0.3);
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .watermark {
+            margin-top: 20px;
+            font-size: 11px;
+            color: #64748b;
+            letter-spacing: 0.5px;
+        }
+    </style>
 </head>
-<body class="theme-gold" oncontextmenu="return false;">
+<body>
 
-    <div id="toast">Notification</div>
+    <div class="update-card">
+        <span class="badge">New Update Available</span>
+        <h1> App Upgrade</h1>
+        <p>Purani app me aa rahi problems ko fix karke naya aur stable version release kar diya gaya hai.</p>
+        
+        <ul class="features-list">
+            <li>10+ New Institutes Added</li>
+            <li>All Bugs & Crash Fixed</li>
+            <li>Smooth & Fast Performance</li>
+        </ul>
 
-    <!-- Always-Red Diagonal Watermark Layer -->
-    <div class="watermark-layer" aria-hidden="true">
-        <div class="watermark-grid" id="watermarkGrid"></div>
+        <a href="https://t.me/Study_group_App" class="btn" target="_blank">Join Telegram & Get New App</a>
+
+        <div class="watermark">MADXROHITBIHAR • ModEduZone</div>
     </div>
 
-    <!-- Join Community Popup Modal (Shows once per app launch after splash) -->
-    <div id="popupModal">
-        <div class="modal-card">
-            <div class="modal-close-corner" onclick="closePopupModal()">✕</div>
-            <img src="https://i.postimg.cc/hvNGdGg4/Meta-AI-modeduzone-oldstyle-bold-circle-20261028-092014.png" class="modal-logo" alt="Logo">
-            <h3 class="modal-title">JOIN COMMUNITY</h3>
-            <p class="modal-text">Get instant access to free batches, test series and exclusive study updates.</p>
-            <div class="modal-buttons">
-                <button onclick="openExternal('https://t.me/+cw7TRotEzcczNThl')" class="btn-social btn-telegram">
-                    <i class="fa-brands fa-telegram"></i> Telegram
-                </button>
-                <button onclick="openExternal('https://whatsapp.com/channel/0029Vb6FhReEquiLz1jNH00o')" class="btn-social btn-whatsapp">
-                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
-                </button>
-                <button class="btn-social btn-close-main" onclick="closePopupModal()">Continue</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Device Verification Auth Screen -->
-    <div id="authScreenWrapper" style="display: none;">
-        <div class="auth-card">
-            <div class="auth-logo">
-                <img src="https://i.postimg.cc/hvNGdGg4/Meta-AI-modeduzone-oldstyle-bold-circle-20261028-092014.png" alt="Logo">
-            </div>
-
-            <h2 class="auth-title">DEVICE VERIFICATION</h2>
-            <p class="auth-desc">Please enter your access key obtained from Get Key to unlock the portal (24 Hours Validity).</p>
-
-            <input type="text" id="accessKeyInput" class="key-input" maxlength="33" placeholder="ENTER ACCESS KEY">
-
-            <button class="btn btn-get" onclick="openAroLinks()">
-                <i class="fa-solid fa-key" style="color: var(--accent-gold);"></i> Get Key
-            </button>
-            <button class="btn btn-verify" onclick="verifyUserKey()">
-                <i class="fa-solid fa-lock-open"></i> Verify &amp; Open App
-            </button>
-            <button class="btn btn-youtube" onclick="openExternal('https://youtu.be/qN80pm0tJjk')">
-                <i class="fa-brands fa-youtube"></i> Watch Tutorial On YouTube
-            </button>
-
-            <div class="auth-telegram-text">
-                Need a key? Join our <a href="https://t.me/+cw7TRotEzcczNThl" target="_blank" rel="noopener noreferrer">Telegram</a>
-            </div>
-
-            <div id="status-msg"></div>
-        </div>
-    </div>
-
-    <!-- Splash Screen (3 Seconds) -->
-    <div id="splash-screen">
-        <div class="splash-avatar">
-            <img src="https://i.postimg.cc/hvNGdGg4/Meta-AI-modeduzone-oldstyle-bold-circle-20261028-092014.png" alt="Logo">
-        </div>
-        <div class="splash-divider"></div>
-        <div class="splash-title">MADXROHITBIHAR</div>
-        <div class="splash-subtitle">EDUCATION MUST BE FREE FOR EVERYONE</div>
-    </div>
-
-    <!-- Notifications Modal -->
-    <div id="notificationModal" class="sheet-overlay hidden" onclick="closeNotificationsOnBackdrop(event)">
-        <div class="sheet-card notif-card">
-            <div class="sheet-header">
-                <div class="sheet-title">
-                    <i class="fa-solid fa-bell"></i>
-                    <span>Notifications (6)</span>
-                </div>
-                <button class="sheet-close" onclick="toggleNotifications(false)">✕</button>
-            </div>
-            <div class="notif-list">
-                <div class="notif-item">
-                    <span class="notif-badge">1</span>
-                    <div class="notif-body">
-                        <strong>Focus &amp; Goal Reminder:</strong> Aapne MADXROHITBIHAR Portal open kiya hai, ab pure focus ke sath apni padhai par dhyan dein. Waqt bahut keemti hai; apne lakshya (Goal) ke prati samarpit rahein aur lagataar mehnat karein, safalta zaroor milegi.
-                    </div>
-                </div>
-                <div class="notif-item">
-                    <span class="notif-badge">2</span>
-                    <div class="notif-body">
-                        "वे मुझे मार सकते हैं, वे मेरे विचारों को मार सकते हैं, वे मेरे शरीर को कुचल सकते हैं, लेकिन वे मेरी सोच को नहीं मार सकते!"
-                        <div class="notif-author">~ शहीद-ए-आज़म भगत सिंह</div>
-                    </div>
-                </div>
-                <div class="notif-item">
-                    <span class="notif-badge">3</span>
-                    <div class="notif-body">
-                        <strong>Khan Sir Motivation:</strong> "पढ़ाई पर ध्यान देना, हालात चाहे जैसे भी हों, मेहनत कभी बेकार नहीं जाती। असफलता ही सफलता की पहली सीढ़ी है।"
-                        <div class="notif-author">~ Khan Sir (Khan GS Research Centre)</div>
-                    </div>
-                </div>
-                <div class="notif-item">
-                    <span class="notif-badge">4</span>
-                    <div class="notif-body">
-                        <strong>Vikas Divyakirti Sir Motivation:</strong> "ज़िंदगी में धैर्य और निरंतरता (Consistency) सबसे बड़ी ताकत है। जो रोज थोड़ा-थोड़ा पढ़ता है, वो इतिहास रच देता है।"
-                        <div class="notif-author">~ Dr. Vikas Divyakirti (Drishti IAS)</div>
-                    </div>
-                </div>
-                <div class="notif-item">
-                    <span class="notif-badge">5</span>
-                    <div class="notif-body">
-                        <strong>Roshan Anand Sir Motivation:</strong> "सफलता शॉर्टकट से नहीं, बल्कि अनुशासन और पक्के इरादों से मिलती है। अपने लक्ष्य के प्रति समर्पित रहो।"
-                        <div class="notif-author">~ Roshan Anand Sir (Gyan Bindu GS Academy Patna)</div>
-                    </div>
-                </div>
-                <div class="notif-item">
-                    <span class="notif-badge">6</span>
-                    <div class="notif-body">
-                        Join Telegram and WhatsApp channel for instant free batches and updates!
-                        <div class="notif-links">
-                            <a href="https://t.me/+cw7TRotEzcczNThl" target="_blank" rel="noopener noreferrer">Join Telegram</a>
-                            <span>|</span>
-                            <a href="https://whatsapp.com/channel/0029Vb6FhReEquiLz1jNH00o" target="_blank" rel="noopener noreferrer">Join WhatsApp</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Theme Selector Modal -->
-    <div id="themeModal" class="sheet-overlay hidden" onclick="closeThemeOnBackdrop(event)">
-        <div class="sheet-card theme-card">
-            <div class="sheet-header">
-                <div class="sheet-title">
-                    <span>🎨</span>
-                    <span>Select Theme Color</span>
-                </div>
-                <button class="sheet-close" onclick="toggleThemeModal(false)">✕</button>
-            </div>
-            <div class="theme-list">
-                <button class="theme-option" data-theme="theme-white" onclick="applyTheme('theme-white')">
-                    <span class="theme-dot dot-white"></span>
-                    <span class="theme-meta">
-                        <strong>White Theme</strong>
-                        <small>Clean &amp; Bright Light Mode</small>
-                    </span>
-                </button>
-                <button class="theme-option" data-theme="theme-black" onclick="applyTheme('theme-black')">
-                    <span class="theme-dot dot-black"></span>
-                    <span class="theme-meta">
-                        <strong>Black Theme</strong>
-                        <small>Pure AMOLED Dark Night</small>
-                    </span>
-                </button>
-                <button class="theme-option" data-theme="theme-gold" onclick="applyTheme('theme-gold')">
-                    <span class="theme-dot dot-gold"></span>
-                    <span class="theme-meta">
-                        <strong>Neon Gold Theme</strong>
-                        <small>Default Glassmorphism Theme</small>
-                    </span>
-                </button>
-                <button class="theme-option" data-theme="theme-cyan" onclick="applyTheme('theme-cyan')">
-                    <span class="theme-dot dot-cyan"></span>
-                    <span class="theme-meta">
-                        <strong>Neon Cyberpunk</strong>
-                        <small>Ultra Modern Cyan Glow</small>
-                    </span>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Server Selection Modal (for multi-server apps) -->
-    <div id="serverModal" class="sheet-overlay hidden" onclick="closeServerOnBackdrop(event)">
-        <div class="sheet-card server-card">
-            <div class="sheet-header">
-                <div class="sheet-title">
-                    <i class="fa-solid fa-server"></i>
-                    <span id="serverModalTitle">Select Server</span>
-                </div>
-                <button class="sheet-close" onclick="closeServerModal()">✕</button>
-            </div>
-            <div id="serverListContainer" class="server-list"></div>
-        </div>
-    </div>
-
-    <!-- Main Container -->
-    <div class="app-container">
-
-        <div class="brand-header">
-            <div class="header-profile">
-                <img src="https://i.postimg.cc/hvNGdGg4/Meta-AI-modeduzone-oldstyle-bold-circle-20261028-092014.png" alt="Profile" class="profile-img">
-                <div class="profile-info">
-                    <span class="profile-title">MADXROHITBIHAR</span>
-                    <span class="profile-sub">EDUCATION MUST BE FREE FOR EVERYONE</span>
-                </div>
-            </div>
-            <button onclick="toggleNotifications(true)" class="header-bell-btn" aria-label="Notifications">
-                <i class="fa-solid fa-bell"></i>
-                <span class="bell-badge">6</span>
-            </button>
-        </div>
-
-        <div class="telegram-banner" onclick="openExternal('https://t.me/+cw7TRotEzcczNThl')">
-            <div class="banner-left">
-                <div class="banner-icon">
-                    <i class="fa-solid fa-paper-plane"></i>
-                </div>
-                <div class="banner-text">
-                    <span class="banner-title">Join Our Telegram</span>
-                    <span class="banner-sub"><i class="fa-solid fa-circle"></i> Instant free batches &amp; updates</span>
-                </div>
-            </div>
-            <i class="fa-solid fa-arrow-right banner-arrow"></i>
-        </div>
-
-        <div class="header-search">
-            <div class="search-box">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" id="searchInput" placeholder="Search platforms or exams..." onkeyup="filterApps()">
-            </div>
-        </div>
-
-        <div id="main-content">
-            <div id="tab-apps">
-                <div class="section-title">
-                    <div class="title-with-dot">
-                        <span class="live-dot"></span>
-                        <span>All Active App</span>
-                    </div>
-                    <span id="active-count" class="count-accent">0 Available</span>
-                </div>
-                <div class="app-list" id="active-apps-list"></div>
-            </div>
-
-            <div id="tab-upcoming" class="hidden">
-                <div class="section-title">
-                    <div class="title-with-dot">
-                        <span class="live-dot"></span>
-                        <span>All Upcoming Server</span>
-                    </div>
-                    <span class="count-muted" id="upcoming-count">0 Coming Soon</span>
-                </div>
-                <div class="app-list" id="upcoming-apps-list"></div>
-            </div>
-
-            <div id="tab-favorites" class="hidden">
-                <div class="section-title">
-                    <div class="title-with-dot">
-                        <span class="live-dot"></span>
-                        <span>Saved Favorites</span>
-                    </div>
-                </div>
-                <div class="app-list" id="favorites-apps-list"></div>
-            </div>
-        </div>
-
-        <div class="bottom-nav">
-            <div class="nav-wrapper">
-                <div class="nav-item active" id="nav-apps" onclick="switchTab('apps', this)">
-                    <i class="fa-solid fa-rocket"></i>
-                    <span>Active</span>
-                </div>
-                <div class="nav-item" id="nav-upcoming" onclick="switchTab('upcoming', this)">
-                    <i class="fa-solid fa-hourglass-half"></i>
-                    <span>Upcoming</span>
-                </div>
-                <div class="nav-item" id="nav-favorites" onclick="switchTab('favorites', this)">
-                    <i class="fa-solid fa-heart"></i>
-                    <span>Favorites</span>
-                </div>
-                <div class="nav-item" id="nav-theme" onclick="toggleThemeModal(true)">
-                    <i class="fa-solid fa-palette"></i>
-                    <span>Theme</span>
-                </div>
-            </div>
-        </div>
-
-    </div>
-
-    <script src="script.js"></script>
 </body>
 </html>
